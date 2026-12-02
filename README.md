@@ -62,25 +62,6 @@ These are screenshots from the running application using synthetic demonstration
 
 ## System architecture
 
-### How the agents communicate
-
-![Cedarline Ops LangGraph agent communication diagram](docs/diagrams/agent-communication.svg)
-
-The system has **eight agent roles**: one Main Supervisor, three domain workflow supervisors, and four reusable specialists. The domain supervisors are LangGraph subgraphs, not eight unrelated chatbots.
-
-- **Buyer workflow:** Sales Agent → Property Research Agent → Executive Assistant Agent → human review of viewing proposal.
-- **Seller workflow:** Property Research Agent → Marketing Agent → human review of draft.
-- **Executive workflow:** Executive Assistant Agent → read-only operational briefing.
-
-The Main Supervisor selects **one appropriate domain workflow**. Specialists exchange results through **structured LangGraph state and recorded handoffs**, not unrestricted direct conversations. Research and Executive Assistant can use bounded ReAct-style read-only tools. Deterministic services enforce booking, permissions, and approval rules.
-
-### AWS architecture
-
-![Cedarline Ops AWS architecture for Next.js, FastAPI and LangGraph services](docs/diagrams/aws-architecture.svg)
-
-The AWS topology uses **Amplify Hosting** for the Next.js frontend (with CloudFront managed by Amplify), an **Application Load Balancer** and **AWS WAF** for public API traffic, and **ECS Fargate** for Dockerized FastAPI and worker services. **Route 53** is optional for custom-domain DNS. **RDS PostgreSQL** stores operational records; **S3** supports report and asset storage. **ECR**, **IAM**, **Secrets Manager**, and **CloudWatch** cover image delivery, permissions, credentials, and monitoring. The application calls the external **Groq API** for routing and specialist reasoning.
-
-The repository includes Docker, Compose, CI checks, and AWS infrastructure configuration under [`infra/aws/`](infra/aws/).
 
 ## How to run the code
 
@@ -122,8 +103,6 @@ docker compose up --build
 6. **Daily operations:** Follow-ups show priority and due status; the date picker lets the broker inspect daily appointments and tasks; Executive Operations returns a read-only briefing.
 
 ## Demo videos
-
-Five portfolio demonstrations, each designed to run **under four minutes**. The full presenter scripts and screen directions are in [`docs/videos/`](docs/videos/README.md).
 
 | Video | Focus | Watch |
 | --- | --- | --- |
