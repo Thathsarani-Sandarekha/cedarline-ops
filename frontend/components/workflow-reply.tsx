@@ -1,0 +1,9 @@
+'use client';
+import {useRef,useState} from 'react';
+import {useRouter} from 'next/navigation';
+import {ArrowRight,MessageSquareText} from 'lucide-react';
+export function WorkflowReply({workflowId}:{workflowId:string}){
+ const router=useRouter();const [message,setMessage]=useState('');const [busy,setBusy]=useState(false);const [error,setError]=useState('');const ref=useRef<string|null>(null);
+ async function submit(){if(busy||message.trim().length<5)return;setBusy(true);setError('');try{if(!ref.current)ref.current=crypto.randomUUID();const response=await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL||'http://localhost:8000'}/api/v1/workflows/${workflowId}/replies`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({external_event_id:ref.current,message:message.trim()})});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.detail||'Could not save update');router.push(`/workflows/${result.workflow_id}`);router.refresh()}catch(e){setError(e instanceof Error?e.message:'Unable to save')}finally{setBusy(false)}}
+ return <section className="card space-top"><div className="section-header"><div><h2><MessageSquareText size={21}/> Update buyer requirements</h2><p>Record a new customer request without losing the earlier conversation.</p></div></div><textarea className="reply-textarea" aria-label="Updated buyer message" rows={3} value={message} onChange={e=>{setMessage(e.target.value);ref.current=null}} placeholder="For example: The buyer increased their budget and would like a different viewing time..."/><div className="space-top"><button className="primary-btn" disabled={busy||message.trim().length<5} onClick={submit}>{busy?'Saving…':'Save update & review options'}<ArrowRight size={17}/></button></div>{error&&<p role="alert" className="notice error">{error}</p>}</section>;
+}

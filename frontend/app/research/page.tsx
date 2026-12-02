@@ -1,0 +1,35 @@
+import Link from 'next/link';
+import {PageHeading} from '@/components/page-heading';
+import {getAPI,MarketReportRecord,Property,MarketingDraft,money} from '@/lib/api';
+import {ResearchWorkbench} from '@/components/research-workbench';
+import {Photo,ReferenceDate,MarketLine,TrendChange} from '@/components/reference-ui';
+import {ArrowRight,BedDouble,Bath,MapPin,Tag,ChartNoAxesCombined,Layers3,Target,Camera,Megaphone,MessageCircle,Mail,ChevronRight,House} from 'lucide-react';
+export const dynamic='force-dynamic';
+export default async function Reports(){
+ let listings:Property[]=[];let reports:MarketReportRecord[]=[];let marketing:MarketingDraft[]=[];let error='';
+ try{[listings,reports,marketing]=await Promise.all([getAPI<Property[]>('/api/v1/listings'),getAPI<MarketReportRecord[]>('/api/v1/research/reports'),getAPI<MarketingDraft[]>('/api/v1/marketing')]);}catch{error='Seller market research is unavailable.'}
+ const report=reports[0]?.report; const subject=listings.find(p=>p.listing_ref===report?.listing_ref)||listings[0];
+ const comps=report?.comparables||[];const fallbackComps=listings.filter(l=>l.id!==subject?.id&&l.city===subject?.city).slice(0,3);
+ const drafts=marketing.filter(d=>!subject||d.listing_ref===subject.listing_ref).slice(0,2);
+ const title=subject?`${subject.street_address}`:'Select a property';
+ return <div className="reference-seller">
+ <PageHeading eyebrow="TODAY AT CEDARLINE" title="Seller Strategy" description="Market insight, pricing guidance, and marketing preparation for a successful sale." action={<ReferenceDate/>}/>
+ {error?<p className="notice error">{error}</p>:<>
+ <div className="reference-seller-top">
+  <section className="reference-seller-feature"><Photo index={0} className="reference-seller-hero-photo"/><div className="reference-feature-copy"><span className="reference-eyebrow-light">LISTING OVERVIEW</span><h2>{title}</h2><p>{subject?`${subject.city}, ${subject.state_code}`:'Generate a report to get started'}</p><div className="reference-feature-details"><span><BedDouble size={17}/>{subject?.bedrooms??'—'} beds</span><span><Bath size={17}/>{subject?.bathrooms??'—'} baths</span><span><House size={17}/>{subject?.property_type||'Property'}</span></div></div></section>
+  <section className="reference-card reference-pricing"><h2><Tag size={25}/> Pricing Recommendation</h2><strong className="reference-price-big">{report?.comparable_median_asking_usd!==null&&report?.comparable_median_asking_usd!==undefined?money(report.comparable_median_asking_usd):subject?money(subject.price_usd):'—'}</strong><small>{report?'Median asking price from available comparables':'Current listing asking price'}</small><div className="reference-pricing-bottom"><span><strong>{comps.length||fallbackComps.length}</strong><small>Comparable listings</small></span><span><strong>{report?.subject_vs_comp_median_pct!==null&&report?.subject_vs_comp_median_pct!==undefined?`${report.subject_vs_comp_median_pct.toFixed(1)}%`:'—'}</strong><small>Price vs. comp median</small></span></div></section>
+  <section className="reference-seller-recommendations"><div className="reference-reco-header"><h2><Target size={23}/> Recommendations</h2><p>Next steps to prepare the listing for market.</p></div><div className="reference-reco-actions"><Link href="#research-studio"><Tag size={22}/><span><strong>Review Pricing Strategy</strong><small>Inspect evidence and comparable listings.</small></span><ChevronRight size={20}/></Link><Link href="/listings"><Camera size={22}/><span><strong>Review Listing Assets</strong><small>Check property details and available photos.</small></span><ChevronRight size={20}/></Link><Link href="/marketing"><Megaphone size={22}/><span><strong>Review Campaign</strong><small>Finalize and approve drafted content.</small></span><ChevronRight size={20}/></Link></div></section>
+ </div>
+ <div className="reference-seller-middle"><section className="reference-card"><div className="reference-section-head"><div><h2><Layers3 size={23}/> Comparable Properties</h2><p>Listings returned in the latest market research.</p></div><Link href="#research-studio">See all <ArrowRight size={16}/></Link></div>
+  <div className="reference-comps">{comps.length?comps.slice(0,3).map((c,i)=><div className="reference-comp" key={c.listing_ref}><Photo index={i+1}/><div><strong>{listings.find(p=>p.listing_ref===c.listing_ref)?.street_address||c.listing_ref}</strong><small>{c.bedrooms} bedrooms · Asking price</small></div><b>{money(c.asking_price_usd)}</b></div>):fallbackComps.map((c,i)=><div className="reference-comp" key={c.id}><Photo index={i+1}/><div><strong>{c.street_address}</strong><small>{c.bedrooms} bedrooms · Available listing</small></div><b>{money(c.price_usd)}</b></div>)}{!comps.length&&!fallbackComps.length&&<p className="empty-text">Run a market report to compare properties.</p>}</div>
+ </section><section className="reference-card"><div className="reference-section-head"><div><h2><ChartNoAxesCombined size={24}/> Market Trend</h2><p>Illustrative price trend from the latest report.</p></div></div>
+  <div className="reference-seller-trend-metrics"><div><strong>{report?.comparable_median_asking_usd!==null&&report?.comparable_median_asking_usd!==undefined?money(report.comparable_median_asking_usd):'—'}</strong><span>Comparable median</span></div><div><strong>{report?.comparable_count??'—'}</strong><span>Data points</span></div><div><TrendChange value={report?.synthetic_series_change_pct} label="six-month trend"/></div></div>
+  <MarketLine series={report?.synthetic_monthly_market_series||[]}/><p className="reference-footnote">Synthetic market observations · Not live real-estate statistics</p>
+ </section></div>
+ <section className="reference-card reference-campaigns"><div className="reference-section-head"><div><h2><Megaphone size={24}/> Campaign Drafts</h2><p>Marketing materials prepared for your review and approval.</p></div><Link href="/marketing">View all drafts <ArrowRight size={16}/></Link></div>
+ <div className="reference-campaign-grid">{drafts.length?drafts.map((d,i)=><article className="reference-campaign-card" key={d.id}><div className="reference-campaign-title"><span className="design-kpi-icon">{d.channel.toLowerCase().includes('email')?<Mail size={21}/>:<MessageCircle size={21}/>}</span><strong>{d.channel.replaceAll('_',' ')}</strong><span className="reference-draft-tag">{d.status.replaceAll('_',' ')}</span></div><div className="reference-campaign-body"><Photo index={i}/><p><strong>{d.headline}</strong><br/>{d.body}</p></div></article>):<div className="reference-no-campaign"><p>No drafts have been prepared for this listing.</p><Link href="/marketing" className="primary-btn">Create a campaign <ArrowRight size={16}/></Link></div>}</div>
+ </section>
+ <details className="reference-research-studio" id="research-studio"><summary><span><ChartNoAxesCombined size={19}/> Research & report generation</span><span>Open research workspace <ArrowRight size={17}/></span></summary><div className="reference-studio-inner"><ResearchWorkbench listings={listings} reports={reports}/></div></details>
+ </>}
+ </div>;
+}

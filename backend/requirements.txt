@@ -1,0 +1,12 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+pydantic>=2.10,<3
+pydantic-settings>=2.7,<3
+sqlalchemy>=2.0.35,<2.1
+alembic>=1.14,<2
+psycopg[binary]>=3.2,<4
+langgraph>=0.6,<2
+httpx>=0.27,<1
+
+# Local durable LangGraph pause/resume support
+langgraph-checkpoint-sqlite>=2,<4

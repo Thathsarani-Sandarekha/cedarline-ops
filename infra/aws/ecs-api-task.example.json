@@ -1,0 +1,64 @@
+{
+  "family": "cedarline-api",
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "networkMode": "awsvpc",
+  "cpu": "512",
+  "memory": "1024",
+  "runtimePlatform": {
+    "operatingSystemFamily": "LINUX",
+    "cpuArchitecture": "X86_64"
+  },
+  "executionRoleArn": "arn:aws:iam::ACCOUNT_ID:role/cedarline-ecs-execution",
+  "taskRoleArn": "arn:aws:iam::ACCOUNT_ID:role/cedarline-ecs-task",
+  "containerDefinitions": [
+    {
+      "name": "api",
+      "image": "ACCOUNT_ID.dkr.ecr.REGION.amazonaws.com/cedarline-api:IMAGE_TAG",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {
+          "name": "ENVIRONMENT",
+          "value": "aws"
+        },
+        {
+          "name": "REASONING_MODE",
+          "value": "scripted"
+        },
+        {
+          "name": "REACT_SPECIALISTS_ENABLED",
+          "value": "false"
+        },
+        {
+          "name": "CORS_ORIGINS",
+          "value": "[\"https://EXAMPLE_FRONTEND_HOST\"]"
+        }
+      ],
+      "secrets": [
+        {
+          "name": "DATABASE_URL",
+          "valueFrom": "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:CEDARLINE_DATABASE_URL_ID"
+        },
+        {
+          "name": "GROQ_API_KEY",
+          "valueFrom": "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:CEDARLINE_GROQ_KEY_ID"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/cedarline-api",
+          "awslogs-region": "REGION",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ]
+}

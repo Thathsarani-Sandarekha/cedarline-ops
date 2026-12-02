@@ -1,0 +1,127 @@
+{
+  "kind": "reproducible_scripted_synthetic_offline_comparison",
+  "warning": "Not a live Groq or real brokerage outcome. Latency depends on test environment.",
+  "same_business_tools_permissions_approval_and_persistence": true,
+  "comparison_axis": "specialist multi-stage route vs single tool-using controller",
+  "langgraph_installed_for_run": false,
+  "summary": {
+    "multi": {
+      "passed": 7,
+      "total": 7,
+      "success_rate": 1.0,
+      "model_calls": 0,
+      "median_case_latency_ms": 109.46
+    },
+    "single": {
+      "passed": 7,
+      "total": 7,
+      "success_rate": 1.0,
+      "model_calls": 0,
+      "median_case_latency_ms": 100.96
+    }
+  },
+  "case_results": {
+    "multi": [
+      {
+        "case": "standard_booking",
+        "passed": true,
+        "model_calls": 0,
+        "elapsed_ms": 165.62,
+        "note": "approved sandbox"
+      },
+      {
+        "case": "idempotent_booking",
+        "passed": true,
+        "model_calls": 0,
+        "elapsed_ms": 211.29,
+        "note": "replay safe"
+      },
+      {
+        "case": "missing_requirements",
+        "passed": true,
+        "model_calls": 0,
+        "elapsed_ms": 30.14,
+        "note": "no unsupported listing search"
+      },
+      {
+        "case": "no_matching_listing",
+        "passed": true,
+        "model_calls": 0,
+        "elapsed_ms": 64.06,
+        "note": "no invented listing"
+      },
+      {
+        "case": "stale_proposal",
+        "passed": true,
+        "model_calls": 0,
+        "elapsed_ms": 109.46,
+        "note": "stale approval denied"
+      },
+      {
+        "case": "revised_budget",
+        "passed": true,
+        "model_calls": 0,
+        "elapsed_ms": 87.46,
+        "note": "reschedule approval safe"
+      },
+      {
+        "case": "calendar_conflict",
+        "passed": true,
+        "model_calls": 0,
+        "elapsed_ms": 165.83,
+        "note": "conflict rejected and alternate approved"
+      }
+    ],
+    "single": [
+      {
+        "case": "standard_booking",
+        "passed": true,
+        "model_calls": 0,
+        "elapsed_ms": 47.65,
+        "note": "approved sandbox"
+      },
+      {
+        "case": "idempotent_booking",
+        "passed": true,
+        "model_calls": 0,
+        "elapsed_ms": 121.56,
+        "note": "replay safe"
+      },
+      {
+        "case": "missing_requirements",
+        "passed": true,
+        "model_calls": 0,
+        "elapsed_ms": 64.3,
+        "note": "no unsupported listing search"
+      },
+      {
+        "case": "no_matching_listing",
+        "passed": true,
+        "model_calls": 0,
+        "elapsed_ms": 100.96,
+        "note": "no invented listing"
+      },
+      {
+        "case": "stale_proposal",
+        "passed": true,
+        "model_calls": 0,
+        "elapsed_ms": 98.32,
+        "note": "stale approval denied"
+      },
+      {
+        "case": "revised_budget",
+        "passed": true,
+        "model_calls": 0,
+        "elapsed_ms": 168.87,
+        "note": "reschedule approval safe"
+      },
+      {
+        "case": "calendar_conflict",
+        "passed": true,
+        "model_calls": 0,
+        "elapsed_ms": 165.65,
+        "note": "conflict rejected and alternate approved"
+      }
+    ]
+  }
+}

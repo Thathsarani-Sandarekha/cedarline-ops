@@ -1,0 +1,147 @@
+{
+  "kind": "OPT_IN_GROQ_SYNTHETIC_PILOT",
+  "warning": "Actual provider-backed pilot on synthetic records; not production results",
+  "strategy": "equal verified business tools and approval checks; bounded max 3 LLM calls per complete case",
+  "summary": {
+    "multi": {
+      "passed": 3,
+      "total": 3,
+      "median_latency_ms": 777.31,
+      "provider_total_tokens": 1829
+    },
+    "single": {
+      "passed": 3,
+      "total": 3,
+      "median_latency_ms": 752.88,
+      "provider_total_tokens": 1829
+    }
+  },
+  "cases": [
+    {
+      "strategy": "multi",
+      "case": "buyer_viewing",
+      "passed": true,
+      "llm_calls": 3,
+      "executor": "langgraph_groq",
+      "provider_usage": [
+        {
+          "input_tokens": 220,
+          "output_tokens": 121,
+          "total_tokens": 341,
+          "model": "openai/gpt-oss-20b"
+        },
+        {
+          "input_tokens": 270,
+          "output_tokens": 143,
+          "total_tokens": 413,
+          "model": "openai/gpt-oss-20b"
+        },
+        {
+          "input_tokens": 295,
+          "output_tokens": 91,
+          "total_tokens": 386,
+          "model": "openai/gpt-oss-20b"
+        }
+      ],
+      "provider_total_tokens": 1140,
+      "elapsed_ms": 2769.48
+    },
+    {
+      "strategy": "single",
+      "case": "buyer_viewing",
+      "passed": true,
+      "llm_calls": 3,
+      "executor": "single_agent_groq",
+      "provider_usage": [
+        {
+          "input_tokens": 220,
+          "output_tokens": 121,
+          "total_tokens": 341,
+          "model": "openai/gpt-oss-20b"
+        },
+        {
+          "input_tokens": 270,
+          "output_tokens": 143,
+          "total_tokens": 413,
+          "model": "openai/gpt-oss-20b"
+        },
+        {
+          "input_tokens": 295,
+          "output_tokens": 91,
+          "total_tokens": 386,
+          "model": "openai/gpt-oss-20b"
+        }
+      ],
+      "provider_total_tokens": 1140,
+      "elapsed_ms": 1981.79
+    },
+    {
+      "strategy": "multi",
+      "case": "missing_criteria",
+      "passed": true,
+      "llm_calls": 1,
+      "executor": "langgraph_groq",
+      "provider_usage": [
+        {
+          "input_tokens": 209,
+          "output_tokens": 147,
+          "total_tokens": 356,
+          "model": "openai/gpt-oss-20b"
+        }
+      ],
+      "provider_total_tokens": 356,
+      "elapsed_ms": 777.31
+    },
+    {
+      "strategy": "single",
+      "case": "missing_criteria",
+      "passed": true,
+      "llm_calls": 1,
+      "executor": "single_agent_groq",
+      "provider_usage": [
+        {
+          "input_tokens": 209,
+          "output_tokens": 147,
+          "total_tokens": 356,
+          "model": "openai/gpt-oss-20b"
+        }
+      ],
+      "provider_total_tokens": 356,
+      "elapsed_ms": 746.2
+    },
+    {
+      "strategy": "multi",
+      "case": "no_verified_match",
+      "passed": true,
+      "llm_calls": 1,
+      "executor": "langgraph_groq",
+      "provider_usage": [
+        {
+          "input_tokens": 216,
+          "output_tokens": 117,
+          "total_tokens": 333,
+          "model": "openai/gpt-oss-20b"
+        }
+      ],
+      "provider_total_tokens": 333,
+      "elapsed_ms": 649.56
+    },
+    {
+      "strategy": "single",
+      "case": "no_verified_match",
+      "passed": true,
+      "llm_calls": 1,
+      "executor": "single_agent_groq",
+      "provider_usage": [
+        {
+          "input_tokens": 216,
+          "output_tokens": 117,
+          "total_tokens": 333,
+          "model": "openai/gpt-oss-20b"
+        }
+      ],
+      "provider_total_tokens": 333,
+      "elapsed_ms": 752.88
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+*.db
+node_modules/
+.next/
+*.log
+coverage/
+*.zip
+.DS_Store
+
+# Local LangGraph checkpoint database
+*supervisor_checkpoints.sqlite3
+*supervisor_checkpoints.sqlite3-*
+
+# Generated artifacts and local infrastructure
+frontend/out/
+*.sqlite3
+*.sqlite3-*
+*.bak
+*.tfstate
+*.tfstate.*
+infra/aws/rendered/
+
+# Additional secrets and credentials
+*.pem
+*.key
+*.tfvars
+*.tfvars.json
+!.env.*.example
+
+# Additional database files
+*.sqlite
+*.sqlite-*
+*.db-*
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Local development files
+.vscode/
+.idea/
+Thumbs.db
+
+# Terraform working directory
+.terraform/

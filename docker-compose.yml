@@ -1,0 +1,79 @@
+# Cedarline Compose stack: web, API, worker, synthetic seed and PostgreSQL.
+# Local ports bind to loopback; outbound messages remain in the sandbox.
+name: cedarline-ops
+x-backend-env: &backend-env
+  DATABASE_URL: postgresql+psycopg://cedarline:${POSTGRES_PASSWORD:-local_demo_only}@db:5432/cedarline
+  CORS_ORIGINS: '["http://localhost:3000","http://127.0.0.1:3000"]'
+  ENVIRONMENT: local_container_demo
+  REASONING_MODE: ${REASONING_MODE:-scripted}
+  GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
+  GROQ_API_KEY: ${GROQ_API_KEY:-}
+  REACT_SPECIALISTS_ENABLED: ${REACT_SPECIALISTS_ENABLED:-false}
+  REACT_MAX_MODEL_TURNS: ${REACT_MAX_MODEL_TURNS:-5}
+  CEDARLINE_SUPERVISOR_CHECKPOINT_DB: /state/supervisor_checkpoints.sqlite3
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: cedarline
+      POSTGRES_USER: cedarline
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_demo_only}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cedarline -d cedarline"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  init:
+    build:
+      context: ./backend
+    environment: *backend-env
+    command: ["python", "-m", "app.init_demo"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+  api:
+    build:
+      context: ./backend
+    environment: *backend-env
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - supervisor_checkpoints:/state
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+  worker:
+    build:
+      context: ./backend
+    environment: *backend-env
+    command: ["python", "-m", "app.worker", "--loop", "--interval", "60"]
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    environment:
+      API_INTERNAL_URL: http://api:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  postgres_data:
+  supervisor_checkpoints:
