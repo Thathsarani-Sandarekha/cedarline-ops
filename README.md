@@ -47,8 +47,6 @@ The broker workspace brings **Overview, Leads, Properties, Appointments, Reports
 
 </details>
 
-These are screenshots from the running application using synthetic demonstration records. Additional **Buyer Lead Detail, AI Assistant, Seller Research, and Marketing** captures can be added using the [screenshot checklist](docs/screenshots/README.md).
-
 ## What it does
 
 | Capability | Product behavior |
@@ -116,16 +114,6 @@ docker compose up --build
 
 ## Evaluation & verification
 
-The latest checked backend snapshot completed **65 passed, 4 skipped** tests (December 2, 2026). Earlier recorded evaluations include **12/12 scripted supervisor-routing cases** and a **3/3 live Groq buyer-pipeline pilot**. The tests cover routing, appointment conflict prevention, approval boundaries, permissions, ReAct tool validation, job retries, and recovery.
-
-```bat
-cd backend
-set "REASONING_MODE=scripted"
-python -m pytest -q tests
-python -m evals.run_supervisor_routing
-```
-
-The demo uses synthetic brokerage and market data, and outbound client communications remain in a sandbox. Reported evaluation results describe the tested scenarios rather than measured results from a live brokerage.
 
 ## Repository structure
 
@@ -143,5 +131,3 @@ cedarline-ops/
 ├── docker-compose.yml
 └── README.md
 ```
-
-**Engineering notes:** [Supervisor design](docs/HIERARCHICAL_SUPERVISOR.md) · [ReAct tools](docs/REACT_SPECIALISTS.md) · [AWS configuration](docs/architecture-aws-reference.md) · [Evaluation plan](docs/evaluation-plan.md)
