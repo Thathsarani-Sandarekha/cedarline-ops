@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = [
     'backend/Dockerfile', 'frontend/Dockerfile', 'docker-compose.yml',
     '.github/workflows/check.yml', 'frontend/next.config.ts',
-    'docs/diagrams/architecture-local.dot', 'docs/diagrams/architecture-local.svg',
-    'docs/diagrams/architecture-aws-reference.dot', 'docs/diagrams/architecture-aws-reference.svg',
+    'docs/diagrams/system-architecture.png',
+    'docs/badges/docker.svg', 'docs/badges/aws.svg',
     'infra/aws/ecs-api-task.example.json', 'infra/aws/ecs-worker-task.example.json',
     'infra/aws/ecs-execution-secrets-policy.example.json',
     'infra/aws/ecs-task-trust-policy.example.json',
@@ -22,6 +22,12 @@ REQUIRED = [
 ]
 for name in REQUIRED:
     assert (ROOT / name).is_file(), f'Missing infrastructure artifact: {name}'
+
+# Cedarline Ops uses one approved system diagram in the README. Validate
+# its real PNG header rather than requiring retired Graphviz diagram exports.
+diagram = ROOT / 'docs/diagrams/system-architecture.png'
+with diagram.open('rb') as handle:
+    assert handle.read(8) == b'\x89PNG\r\n\x1a\n', 'System architecture diagram is not a valid PNG'
 
 for path in sorted((ROOT / 'infra/aws').glob('*.json')):
     data = json.loads(path.read_text(encoding='utf-8'))

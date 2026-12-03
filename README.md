@@ -13,8 +13,8 @@ A connected workspace for buyer enquiries, property research, viewing appointmen
 ![LangGraph](https://img.shields.io/badge/LangGraph-Multi--Agent-6250A4)
 ![Groq](https://img.shields.io/badge/Groq-LLM-F24D37)
 ![Next.js](https://img.shields.io/badge/Next.js-15-111111?logo=nextdotjs&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-232F3E?logo=amazonaws&logoColor=white)
+![Docker](docs/badges/docker.svg)
+![AWS](docs/badges/aws.svg)
 
 [**Experience**](#product-experience) · [**Architecture**](#system-architecture) · [**Run**](#run-the-project) · [**Videos**](#demo-videos) · [**Evaluation**](#evaluation--verification)
 
