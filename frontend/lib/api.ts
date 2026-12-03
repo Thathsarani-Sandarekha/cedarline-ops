@@ -5,6 +5,7 @@ export type Lead = {
   stage: string; source: string; consent_to_contact: boolean;
   created_at: string; updated_at: string;
 };
+export type BuyerProfile = Lead & {preferred_city: string | null; max_price_usd: number | null; min_bedrooms: number | null};
 export type Property = {
   id: string; listing_ref: string; street_address: string; city: string;
   state_code: string; property_type: string; price_usd: number;

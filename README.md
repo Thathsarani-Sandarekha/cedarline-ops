@@ -101,15 +101,13 @@ A broker submits a buyer enquiry. The Sales Agent extracts requirements; Propert
 
 | Video | Demonstration | Link |
 | --- | --- | --- |
-| 01 | Buyer enquiry to approved viewing | Coming soon |
-| 02 | How the eight agent roles communicate | Coming soon |
-| 03 | Booking conflicts, approval controls, and recovery | Coming soon |
-| 04 | Seller research, marketing, and daily priorities | Coming soon |
-| 05 | Architecture, AWS, and evaluation | Coming soon |
+| 01 | Buyer enquiry to approved viewing | [▶ Watch Demo](VIDEO_URL) |
+| 02 | How the eight agent roles communicate | [▶ Watch Demo](VIDEO_URL) |
+| 03 | Booking conflicts, approval controls, and recovery | [▶ Watch Demo](VIDEO_URL) |
+| 04 | Seller research, marketing, and daily priorities | [▶ Watch Demo](VIDEO_URL) |
+| 05 | Architecture, AWS, and evaluation | [▶ Watch Demo](VIDEO_URL) |
 
 ## Evaluation & verification
-
-**Backend regression tests: 83 passed** (December 3, 2026).
 
 **Scripted workflow evaluation**
 

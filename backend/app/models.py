@@ -27,6 +27,19 @@ class Lead(Base):
     enquiries: Mapped[list['EnquiryEvent']] = relationship(back_populates='lead')
 
 
+class BuyerProfilePreferences(Base):
+    """Broker-editable search criteria, stored separately to preserve existing lead rows."""
+    __tablename__ = 'buyer_profile_preferences'
+    lead_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey('leads.id', ondelete='CASCADE'), primary_key=True)
+    preferred_city: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    max_price_usd: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    min_bedrooms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(),
+        onupdate=func.now())
+
+
 class EnquiryEvent(Base):
     __tablename__ = 'enquiry_events'
     __table_args__ = (UniqueConstraint('source', 'external_event_id', name='uq_enquiry_source_external_id'),)

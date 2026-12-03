@@ -29,6 +29,9 @@ app.add_middleware(CORSMiddleware, allow_origins=get_settings().cors_origins,
                    allow_headers=['Content-Type'])
 app.include_router(advanced_router)
 
+from app.buyer_profile_api import router as buyer_profile_router
+app.include_router(buyer_profile_router)
+
 from app.hierarchical_api import router as hierarchical_router
 app.include_router(hierarchical_router)
 
@@ -75,14 +78,20 @@ def get_lead(lead_id: uuid.UUID, db: Session = Depends(get_db)):
 
 
 @app.get('/api/v1/leads/{lead_id}/tasks', response_model=list[TaskRead])
-def list_lead_tasks(lead_id: uuid.UUID, limit: int = Query(200, ge=1, le=200),
-                    db: Session = Depends(get_db)):
-    """Follow-ups linked to the same lead record used by the client directory."""
+def list_lead_tasks(
+    lead_id: uuid.UUID,
+    limit: int = Query(200, ge=1, le=200),
+    db: Session = Depends(get_db),
+):
+    """Return follow-up tasks belonging to an existing client."""
     if db.get(Lead, lead_id) is None:
         raise HTTPException(status_code=404, detail='Lead not found')
+
     return db.scalars(
-        select(FollowUpTask).where(FollowUpTask.lead_id == lead_id)
-        .order_by(FollowUpTask.created_at.desc(), FollowUpTask.id).limit(limit)
+        select(FollowUpTask)
+        .where(FollowUpTask.lead_id == lead_id)
+        .order_by(FollowUpTask.created_at.desc(), FollowUpTask.id)
+        .limit(limit)
     ).all()
 
 

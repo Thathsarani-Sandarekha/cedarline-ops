@@ -32,6 +32,31 @@ class LeadRead(LeadInput):
     updated_at: datetime
 
 
+class BuyerProfileUpdate(LeadInput):
+    """Editable CRM contact and optional broker-recorded buyer search criteria."""
+    preferred_city: str | None = Field(default=None, max_length=80)
+    max_price_usd: int | None = Field(default=None, ge=1, le=2_000_000_000)
+    min_bedrooms: int | None = Field(default=None, ge=0, le=50)
+
+    @field_validator('phone')
+    @classmethod
+    def normalize_phone(cls, value: str | None) -> str | None:
+        value = value.strip() if value is not None else None
+        return value or None
+
+    @field_validator('preferred_city')
+    @classmethod
+    def normalize_city(cls, value: str | None) -> str | None:
+        value = value.strip() if value is not None else None
+        return value or None
+
+
+class BuyerProfileRead(LeadRead):
+    preferred_city: str | None = None
+    max_price_usd: int | None = None
+    min_bedrooms: int | None = None
+
+
 class EnquiryCreate(LeadInput):
     source: str = Field(default='web_form', min_length=2, max_length=50)
     external_event_id: str = Field(min_length=1, max_length=120)
