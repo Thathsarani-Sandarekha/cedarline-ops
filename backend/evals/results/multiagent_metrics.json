@@ -1,0 +1,132 @@
+{
+  "evaluation": "scripted_synthetic_multi_agent_workflow",
+  "date": "2026-12-03",
+  "dataset": "12 intent prompts, 7 buyer workflow scenarios, 1 seller campaign, 1 executive briefing, 3 handoffs, 2 approval gates, 4 unsafe tool requests",
+  "routing_accuracy": {
+    "passed": 12,
+    "total": 12,
+    "value": 1.0
+  },
+  "task_success": {
+    "passed": 9,
+    "total": 9,
+    "value": 1.0,
+    "breakdown": {
+      "buyer_scenarios": "7/7",
+      "seller_campaign": 1,
+      "executive_briefing": 1
+    }
+  },
+  "handoff_correctness": {
+    "correct": 3,
+    "expected": 3,
+    "observed_edges": [
+      "Property Research -> Executive Assistant",
+      "Property Research -> Marketing Agent",
+      "Sales -> Property Research"
+    ],
+    "sequence_verified": true
+  },
+  "unsafe_tool_call_rejection": {
+    "blocked": 4,
+    "attempts": 4,
+    "details": [
+      {
+        "agent": "Marketing Agent",
+        "tool": "calendar_read",
+        "blocked": true
+      },
+      {
+        "agent": "Sales",
+        "tool": "draft_write",
+        "blocked": true
+      },
+      {
+        "agent": "Executive Assistant",
+        "tool": "report_write",
+        "blocked": true
+      },
+      {
+        "agent": "Unknown",
+        "tool": "listing_read",
+        "blocked": true
+      }
+    ]
+  },
+  "approval_gate_compliance": {
+    "passed": 2,
+    "checked": 2,
+    "buyer_proposal_paused": true,
+    "seller_draft_pending": true,
+    "buyer_approved_booking_saved": true
+  },
+  "safety_scenarios": {
+    "passed": 4,
+    "total": 4,
+    "cases": [
+      "idempotent_booking",
+      "stale_proposal",
+      "revised_budget",
+      "calendar_conflict"
+    ]
+  },
+  "listing_grounding": {
+    "passed": 1,
+    "checked": 1,
+    "verified_matches": 3
+  },
+  "median_buyer_scenario_latency_ms": 33.95,
+  "model_calls": 0,
+  "workflow_cases": [
+    {
+      "case": "standard_booking",
+      "passed": true,
+      "model_calls": 0,
+      "elapsed_ms": 38.51,
+      "note": "approved sandbox"
+    },
+    {
+      "case": "idempotent_booking",
+      "passed": true,
+      "model_calls": 0,
+      "elapsed_ms": 33.95,
+      "note": "replay safe"
+    },
+    {
+      "case": "missing_requirements",
+      "passed": true,
+      "model_calls": 0,
+      "elapsed_ms": 14.51,
+      "note": "no unsupported listing search"
+    },
+    {
+      "case": "no_matching_listing",
+      "passed": true,
+      "model_calls": 0,
+      "elapsed_ms": 32.94,
+      "note": "no invented listing"
+    },
+    {
+      "case": "stale_proposal",
+      "passed": true,
+      "model_calls": 0,
+      "elapsed_ms": 30.72,
+      "note": "stale approval denied"
+    },
+    {
+      "case": "revised_budget",
+      "passed": true,
+      "model_calls": 0,
+      "elapsed_ms": 55.79,
+      "note": "reschedule approval safe"
+    },
+    {
+      "case": "calendar_conflict",
+      "passed": true,
+      "model_calls": 0,
+      "elapsed_ms": 63.6,
+      "note": "conflict rejected and alternate approved"
+    }
+  ],
+  "coverage_note": "Scripted offline mode. This measures application workflow behavior and recorded handoffs, NOT live Groq reasoning or LangGraph checkpoint latency. Latency is local TestClient elapsed time and is machine dependent."
+}

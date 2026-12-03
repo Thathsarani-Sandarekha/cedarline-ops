@@ -25,7 +25,7 @@ export function Sidebar(){
     {open&&<button className="mobile-scrim" onClick={()=>setOpen(false)} aria-label="Close navigation"/>}
     <aside className={`sidebar ${open?'is-open':''}`}>
       <Link href="/" onClick={()=>setOpen(false)} className="brand" aria-label="Cedarline home">
-        <span className="brand-glyph"><Building2 size={32} strokeWidth={1.35}/></span>
+        <span className="brand-glyph cedarline-logo-mark" aria-hidden="true" />
         <span className="brand-name">Cedarline<span className="brand-dot">.</span></span>
         <span className="brand-descriptor">REAL ESTATE OPERATIONS</span>
       </Link>

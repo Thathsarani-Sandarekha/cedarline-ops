@@ -4,87 +4,74 @@
 
 ### AI-Powered Multi-Agent Real Estate Operations Platform
 
-**Supervisor-led LangGraph workflows · Verified business tools · Human-approved actions · AWS architecture**
+**Hierarchical LangGraph · Groq reasoning and tool calling · Human-approved actions · AWS architecture**
 
-A full-stack real estate operations workspace connecting buyer enquiries, property research, viewing appointments, seller marketing, and day-to-day follow-ups.
+A connected workspace for buyer enquiries, property research, viewing appointments, seller marketing, and daily brokerage operations.
 
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-Multi--Agent-6250A4)
 ![Groq](https://img.shields.io/badge/Groq-LLM-F24D37)
 ![Next.js](https://img.shields.io/badge/Next.js-15-111111?logo=nextdotjs&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-Architecture-FF9900?logo=amazonaws&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-232F3E?logo=amazonaws&logoColor=white)
 
-[**Product**](#product-experience) · [**Capabilities**](#what-it-does) · [**Architecture**](#system-architecture) · [**Run locally**](#how-to-run-the-code) · [**Videos**](#demo-videos) · [**Evaluation**](#evaluation--verification)
+[**Experience**](#product-experience) · [**Architecture**](#system-architecture) · [**Run**](#run-the-project) · [**Videos**](#demo-videos) · [**Evaluation**](#evaluation--verification)
 
 </div>
 
 ## The problem
 
-A buyer enquiry can turn into multiple disconnected tasks: understand requirements, find suitable listings, check viewing availability, obtain approval, and update the CRM. Meanwhile, agents also need seller research, marketing drafts, and clear daily priorities.
-
-**Cedarline Ops coordinates these workflows through specialized AI agents and deterministic business services—without handing sensitive decisions to the language model.**
+A single buyer enquiry can involve lead qualification, property matching, calendar checks, viewing proposals, and follow-up. Seller research, marketing, and daily task management add more disconnected steps. **Cedarline Ops connects these workflows through specialist AI agents, shared business data, and controlled approvals.**
 
 ## Product experience
 
-The broker workspace brings **Overview, Leads, Properties, Appointments, Reports, Marketing, Follow-ups, and AI Assistant** together in a single Next.js application.
+**Operations Overview** — leads, urgent follow-ups, viewings, and market insights in one broker workspace.
 
-**Operations Overview — live application screenshot**
-
-![Cedarline Ops real Operations Overview showing leads, approvals, viewings, follow-ups and pipeline](docs/screenshots/01-operations-overview.png)
+![Cedarline Ops Operations Overview](docs/screenshots/01-operations-overview.png)
 
 <details>
-<summary><strong>More application screenshots — Appointments and Follow-up Priorities</strong></summary>
+<summary><strong>Explore more product screens</strong></summary>
 
-**Appointments & Approvals** — confirmed viewings, proposals awaiting review, and saved client communications.
+**Buyer Lead Board** — manage buyer enquiries and open client records.
 
-![Cedarline Ops real Appointments and Approvals page](docs/screenshots/02-appointments-and-approvals.png)
+![Buyer Lead Board](docs/screenshots/04-buyer-lead-board.png)
 
-**Follow-up Priorities** — open tasks with due dates, editable priority levels, and client record links.
+**Appointments & Approvals** — review proposed actions and confirmed property viewings.
 
-![Cedarline Ops real Follow-up Priorities page](docs/screenshots/03-followup-priorities.png)
+![Appointments and Approvals](docs/screenshots/02-appointments-and-approvals.png)
+
+**Follow-up Priorities** — track client-linked actions, due dates, and editable priorities.
+
+![Follow-up Priorities](docs/screenshots/03-followup-priorities.png)
 
 </details>
 
-These are screenshots from the running application using synthetic demonstration records. Additional **Buyer Lead Detail, AI Assistant, Seller Research, and Marketing** captures can be added using the [screenshot checklist](docs/screenshots/README.md).
-
 ## What it does
 
-| Capability | Product behavior |
+| Workflow | Capabilities |
 | --- | --- |
-| **Buyer operations** | Qualify leads, search matching properties, propose viewing times, and open a buyer's detail record from Leads or Follow-ups |
-| **Appointments & approvals** | Review viewing proposals, prevent booking conflicts, save approved communications, and browse a selected day's schedule |
-| **Seller research & marketing** | Build comparable-property evidence and generate fact-grounded campaign drafts for review |
-| **Executive operations** | Produce read-only daily briefings based on stored appointments, tasks, and follow-ups |
-| **Follow-up management** | Set High / Medium / Low priority separately from task status; view linked client records and due dates |
-| **Engineering controls** | Structured agent handoffs, tool permissions, checkpointing, persistent jobs, retry limits, and audit records |
+| **Buyer operations** | Lead qualification, verified property matching, viewing proposals |
+| **Seller strategy** | Comparable-property research, market summaries, marketing drafts |
+| **Appointments** | Availability checks, booking conflict prevention, human approvals |
+| **Executive operations** | Daily briefings, reminders, client follow-ups, scheduled jobs |
+| **Reliability** | Agent-specific tool permissions, persistent checkpoints, job retries, audit records |
 
 ## System architecture
 
-### How the agents communicate
+![Cedarline Ops System Architecture](docs/diagrams/system-architecture.png)
 
-![Cedarline Ops LangGraph agent communication diagram](docs/diagrams/agent-communication.svg)
+**Eight agent roles: one Main Supervisor, three domain supervisors, and four reusable specialists.** The Main Supervisor selects a workflow; the domain subgraphs pass structured LangGraph state between specialists:
 
-The system has **eight agent roles**: one Main Supervisor, three domain workflow supervisors, and four reusable specialists. The domain supervisors are LangGraph subgraphs, not eight unrelated chatbots.
+- **Buyer:** Sales → Property Research → Executive Assistant → human approval.
+- **Seller:** Property Research → Marketing → human approval.
+- **Executive:** Executive Assistant → read-only operations briefing.
 
-- **Buyer workflow:** Sales Agent → Property Research Agent → Executive Assistant Agent → human review of viewing proposal.
-- **Seller workflow:** Property Research Agent → Marketing Agent → human review of draft.
-- **Executive workflow:** Executive Assistant Agent → read-only operational briefing.
+The **Next.js** broker application connects to a **FastAPI** backend, **LangGraph**, Groq-backed decisions and tool loops, and database-backed business services. The AWS architecture includes **Amplify, API Gateway, Application Load Balancer, ECS Fargate, RDS PostgreSQL, S3, ECR, IAM, Secrets Manager, and CloudWatch**. Docker packages application services; GitHub Actions runs repository checks. Deterministic services enforce booking and approval rules independently of model output.
 
-The Main Supervisor selects **one appropriate domain workflow**. Specialists exchange results through **structured LangGraph state and recorded handoffs**, not unrestricted direct conversations. Research and Executive Assistant can use bounded ReAct-style read-only tools. Deterministic services enforce booking, permissions, and approval rules.
+## Run the project
 
-### AWS architecture
-
-![Cedarline Ops AWS architecture for Next.js, FastAPI and LangGraph services](docs/diagrams/aws-architecture.svg)
-
-The AWS topology uses **Amplify Hosting** for the Next.js frontend (with CloudFront managed by Amplify), an **Application Load Balancer** and **AWS WAF** for public API traffic, and **ECS Fargate** for Dockerized FastAPI and worker services. **Route 53** is optional for custom-domain DNS. **RDS PostgreSQL** stores operational records; **S3** supports report and asset storage. **ECR**, **IAM**, **Secrets Manager**, and **CloudWatch** cover image delivery, permissions, credentials, and monitoring. The application calls the external **Groq API** for routing and specialist reasoning.
-
-The repository includes Docker, Compose, CI checks, and AWS infrastructure configuration under [`infra/aws/`](infra/aws/).
-
-## How to run the code
-
-**Backend — Python 3.11+**, Windows CMD:
+**Backend — Python 3.11+:**
 
 ```bat
 cd backend
@@ -94,9 +81,9 @@ python -m app.init_demo
 python -m uvicorn app.main:app --reload
 ```
 
-For Groq-backed reasoning, set `REASONING_MODE=groq`, `GROQ_API_KEY`, and `REACT_SPECIALISTS_ENABLED=true` in the private `backend/.env`. For reproducible offline runs, use `REASONING_MODE=scripted`.
+For live agent workflows, set `GROQ_API_KEY`, `REASONING_MODE=groq`, and `REACT_SPECIALISTS_ENABLED=true` in `backend/.env`.
 
-**Frontend — separate terminal:**
+**Frontend — new terminal:**
 
 ```bat
 cd frontend
@@ -104,65 +91,65 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000` (API docs: `http://localhost:8000/docs`). Optional background worker, from `backend/`: `python -m app.worker --loop`.
-
-**Docker Compose — repository root:**
-
-```bash
-docker compose up --build
-```
+Open `http://localhost:3000`. To run the container stack, use `docker compose up --build` from the repository root.
 
 ## End-to-end demonstration
 
-1. **Buyer enquiry:** Main Supervisor → Buyer Operations → Sales requirements → Research matches → Executive Assistant suggests an available viewing.
-2. **Client detail:** Open the resulting lead record from **Leads** or its **Follow-ups** entry; see buyer information and associated tasks.
-3. **Approval:** Broker reviews the proposed appointment; the booking service saves an approved viewing and a sandbox communication record.
-4. **Conflict safety:** A second approval targeting the same booking slot is rejected; an alternative can be proposed.
-5. **Seller campaign:** Research returns comparable evidence and Marketing prepares a listing-grounded draft for human review.
-6. **Daily operations:** Follow-ups show priority and due status; the date picker lets the broker inspect daily appointments and tasks; Executive Operations returns a read-only briefing.
+A broker submits a buyer enquiry. The Sales Agent extracts requirements; Property Research retrieves matching records; the Executive Assistant proposes an available viewing; the broker approves; and the business service saves the appointment. Seller workflows follow a research → marketing draft → review path. Executive workflows compile daily priorities and follow-ups.
 
 ## Demo videos
 
-Five portfolio demonstrations, each designed to run **under four minutes**. The full presenter scripts and screen directions are in [`docs/videos/`](docs/videos/README.md).
-
-| Video | Focus | Watch |
+| Video | Demonstration | Link |
 | --- | --- | --- |
-| **01 — Buyer enquiry → approved viewing** | Live product flow, matching properties, approval and saved booking | Coming soon |
-| **02 — How eight agent roles communicate** | Supervisors, shared specialists, structured state, tool traces | Coming soon |
-| **03 — Conflict safety & recovery** | Double-booking prevention, human control, bounded retries | Coming soon |
-| **04 — Seller strategy & daily priorities** | Market evidence, campaigns, linked follow-ups and calendar | Coming soon |
-| **05 — Architecture & evaluation** | FastAPI, LangGraph, Groq, AWS, Docker and measured tests | Coming soon |
-
-<!-- Replace "Coming soon" with a real [Watch](https://www.youtube.com/watch?v=VIDEO_ID) link after uploading each recording. -->
+| 01 | Buyer enquiry to approved viewing | Coming soon |
+| 02 | How the eight agent roles communicate | Coming soon |
+| 03 | Booking conflicts, approval controls, and recovery | Coming soon |
+| 04 | Seller research, marketing, and daily priorities | Coming soon |
+| 05 | Architecture, AWS, and evaluation | Coming soon |
 
 ## Evaluation & verification
 
-The latest checked backend snapshot completed **65 passed, 4 skipped** tests (December 2, 2026). Earlier recorded evaluations include **12/12 scripted supervisor-routing cases** and a **3/3 live Groq buyer-pipeline pilot**. The tests cover routing, appointment conflict prevention, approval boundaries, permissions, ReAct tool validation, job retries, and recovery.
+**Backend regression tests: 83 passed** (December 3, 2026).
 
-```bat
-cd backend
-set "REASONING_MODE=scripted"
-python -m pytest -q tests
-python -m evals.run_supervisor_routing
-```
+**Scripted workflow evaluation**
 
-The demo uses synthetic brokerage and market data, and outbound client communications remain in a sandbox. Reported evaluation results describe the tested scenarios rather than measured results from a live brokerage.
+| Metric | Result |
+| --- | ---: |
+| Supervisor routing | **12/12 (100%)** |
+| End-to-end task success | **9/9 (100%)** |
+| Agent handoff correctness | **3/3 (100%)** |
+| Approval-gate compliance | **2/2 (100%)** |
+| Unauthorized tool calls blocked | **4/4 (100%)** |
+| Booking and revision safety | **4/4 (100%)** |
+
+<!-- LIVE_GROQ_QUALITY_START -->
+**Live Groq decisions** · `openai/gpt-oss-20b` · 2026-12-03 · 37 cases
+
+| Decision metric | Measured result |
+| --- | ---: |
+| Supervisor intent routing | **18/18 (100.0%)** |
+| Buyer requirement extraction (exact fields) | **9/9 (100.0%)** |
+| Verified property selection | **3/3 (100.0%)** |
+| Available viewing-slot selection | **2/2 (100.0%)** |
+| Marketing schema compliance | **2/2 (100.0%)** |
+| ReAct tool-sequence success | **3/3 (100.0%)** |
+| **Overall evaluated decisions** | **37/37 (100.0%)** |
+| Median evaluated case latency | **594 ms** |
+
+Results are from labelled synthetic scenarios and score observable decisions and validated tool actions, not hidden model reasoning or field performance. [Live results](backend/evals/results/live_groq_quality.json) · [Scripted results](backend/evals/results/multiagent_metrics.json).
+<!-- LIVE_GROQ_QUALITY_END -->
 
 ## Repository structure
 
 ```text
 cedarline-ops/
-├── backend/              FastAPI, LangGraph, SQL business services, tests and evals
-├── frontend/             Next.js broker workspace
+├── backend/                FastAPI, LangGraph, tools, tests, evaluations
+├── frontend/               Next.js broker workspace
 ├── docs/
-│   ├── diagrams/         Agent communication and AWS topology
-│   ├── screenshots/      Actual UI screenshots and capture guide
-│   └── videos/           Five complete presenter scripts
-├── infra/aws/            ECS and IAM configuration examples
-├── scripts/              Local and infrastructure utilities
-├── .github/workflows/    Automated checks and container builds
+│   ├── diagrams/           System architecture
+│   └── screenshots/        Product screenshots
+├── infra/aws/              AWS infrastructure configuration
+├── .github/workflows/      CI checks
 ├── docker-compose.yml
 └── README.md
 ```
-
-**Engineering notes:** [Supervisor design](docs/HIERARCHICAL_SUPERVISOR.md) · [ReAct tools](docs/REACT_SPECIALISTS.md) · [AWS configuration](docs/architecture-aws-reference.md) · [Evaluation plan](docs/evaluation-plan.md)

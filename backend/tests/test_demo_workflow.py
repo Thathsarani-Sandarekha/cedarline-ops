@@ -122,7 +122,7 @@ def _fake_groq(monkeypatch, payloads):
     from app.config import Settings
     import app.reasoning as reasoning
     import app.orchestration as orchestration
-    settings = Settings(reasoning_mode='groq', groq_api_key='test-only-not-real')
+    settings = Settings(reasoning_mode='groq', groq_api_key='test-only-not-real', groq_model='openai/gpt-oss-20b')
     monkeypatch.setattr(reasoning, 'get_settings', lambda: settings)
     monkeypatch.setattr(orchestration, 'get_settings', lambda: settings)
     calls = []
@@ -138,8 +138,22 @@ def _fake_groq(monkeypatch, payloads):
 
     def fake_post(url, **kwargs):
         assert url == 'https://api.groq.com/openai/v1/chat/completions'
-        assert kwargs['json']['response_format'] == {'type': 'json_object'}
-        calls.append(kwargs['json'])
+        # Buyer extraction uses strict structured outputs for GPT-OSS.
+        # The subsequent Property Research / Executive Assistant calls still
+        # use ordinary JSON object mode. Verify each request independently.
+        body = kwargs['json']
+        if len(calls) == 0:
+            format_spec = body['response_format']
+            assert format_spec['type'] == 'json_schema'
+            assert format_spec['json_schema']['name'] == 'buyer_requirements'
+            assert format_spec['json_schema']['strict'] is True
+            schema = format_spec['json_schema']['schema']
+            assert schema['additionalProperties'] is False
+            assert set(schema['required']) == set(schema['properties'])
+            assert body['max_completion_tokens'] >= 700
+        else:
+            assert body['response_format'] == {'type': 'json_object'}
+        calls.append(body)
         return FakeResponse(payloads[len(calls) - 1])
 
     monkeypatch.setattr(reasoning.httpx, 'post', fake_post)

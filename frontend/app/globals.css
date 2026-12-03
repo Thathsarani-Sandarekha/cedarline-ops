@@ -352,3 +352,13 @@
 .reference-related-task small{display:block;margin-top:4px;font-size:11px;color:#8c877b;}
 .reference-related-task .status-tag{flex:0 0 auto;padding:5px 8px;font-size:9px;}
 @media(max-width:640px){.followup-client-link{white-space:normal;}.reference-client-followups .reference-section-head{flex-wrap:wrap;}}
+
+.cedarline-logo-mark {
+  display: block;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  background: url('/cedarline-logo-transparent.svg')
+    center / contain no-repeat;
+}
